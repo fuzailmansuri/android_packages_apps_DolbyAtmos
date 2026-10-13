@@ -310,7 +310,7 @@ internal class DolbyController private constructor(private val context: Context)
         fun getInstance(context: Context) =
             instance
                 ?: synchronized(this) {
-                    instance ?: DolbyController(context).also { instance = it }
+                    instance ?: DolbyController(context.applicationContext).also { instance = it }
                 }
     }
 }
